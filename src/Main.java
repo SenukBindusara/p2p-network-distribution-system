@@ -1,3 +1,4 @@
+import datastructures.LinkedList;
 import models.Connection;
 import models.Peer;
 
@@ -33,6 +34,26 @@ public class Main {
         System.out.println();
         System.out.println("------------------CONNECTION DETAILS--------------------");
         connection1.displayConnection();
+        System.out.println();
+        System.out.println("====================LINKED LIST TEST===================");
+
+        LinkedList neighbours = new LinkedList();
+
+        Connection c1 = new Connection(100,10,98,2);
+        Connection c2 = new Connection(200,15,95,3);
+        Connection c3 = new Connection(150,20,99,1);
+
+        neighbours.insert(2,c1);
+        neighbours.insert(3,c2);
+        neighbours.insert(4,c3);
+
+        System.out.println("\nNeighbouring Peers: ");
+        neighbours.display();
+
+        System.out.println("Total Neighbours: " + neighbours.getConnectionSize());
+
+        System.out.println("Is Empty: " + neighbours.isEmpty());
+
 
 
     }
