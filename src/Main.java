@@ -1,3 +1,7 @@
+import models.Connection;
+import models.Peer;
+
+import java.awt.desktop.SystemEventListener;
 
 public class Main {
     public static void main(String[] args){
@@ -16,5 +20,21 @@ public class Main {
         System.out.println();
         System.out.println("=======================================================");
         System.out.println("Enter your choice: ");
+
+        System.out.println();
+        System.out.println("====================P2P NETWORK TEST===================");
+
+        Peer peer1 = new Peer(1,"computer A",98.5, true);
+        System.out.println();
+        System.out.println("--------------------PEER DETAILS------------------------");
+        peer1.Displaypeer();
+
+        Connection connection1 = new Connection(100,15,99,2.5);
+        System.out.println();
+        System.out.println("------------------CONNECTION DETAILS--------------------");
+        connection1.displayConnection();
+
+
     }
+
 }

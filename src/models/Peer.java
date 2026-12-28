@@ -31,7 +31,7 @@ public class Peer {
         return canRelay;
     }
 
-    public void Display(){
+    public void Displaypeer(){
         System.out.println("Peer ID: "+ peerId);
         System.out.println("Peer Name: " + peerName);
         System.out.println("Reliability: " + reliability);
