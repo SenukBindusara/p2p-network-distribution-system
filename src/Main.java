@@ -1,4 +1,7 @@
+import algorithms.Dijkstra;
+import datastructures.HeapNode;
 import datastructures.LinkedList;
+import datastructures.MinHeap;
 import graph.NetworkGraph;
 import models.Connection;
 import models.Peer;
@@ -72,6 +75,66 @@ public class Main {
 
         network.displayPeers();
         network.displayNetwork();
+
+        MinHeap minHeap = new MinHeap(100);
+
+        // Insert elements
+        minHeap.insert(1, 20);
+        minHeap.insert(2, 10);
+        minHeap.insert(3, 30);
+        minHeap.insert(4, 5);
+
+        // Display heap
+        minHeap.displayHeap();
+
+        // Extract minimum
+        HeapNode min = minHeap.extractMin();
+
+        System.out.println("\nExtracted Minimum:");
+
+        System.out.println(
+                "Peer ID: " + min.getPeerId()
+                        + " | Priority: " + min.getPriority()
+        );
+
+        // Display after extraction
+        minHeap.displayHeap();
+
+
+
+        // Add connections with costs
+        network.addConnection(1, 2,
+                new Connection(100, 10, 98, 10));
+
+        network.addConnection(1, 3,
+                new Connection(200, 15, 95, 15));
+
+        network.addConnection(2, 3,
+                new Connection(150, 12, 99, 12));
+
+        network.addConnection(2, 4,
+                new Connection(150, 20, 99, 8));
+
+        network.addConnection(3, 4,
+                new Connection(100, 5, 97, 5));
+
+        network.addConnection(4, 5,
+                new Connection(250, 10, 99, 20));
+
+        // Display network
+        network.displayNetwork();
+
+        // Create Dijkstra algorithm
+        Dijkstra dijkstra = new Dijkstra(network);
+
+        // Find shortest paths from Computer-A
+        dijkstra.findShortestPath(1);
+
+        // Display shortest paths
+        dijkstra.displayShortestPath(2);
+        dijkstra.displayShortestPath(3);
+        dijkstra.displayShortestPath(4);
+        dijkstra.displayShortestPath(5);
 
     }
 
