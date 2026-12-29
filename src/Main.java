@@ -1,4 +1,5 @@
 import datastructures.LinkedList;
+import graph.NetworkGraph;
 import models.Connection;
 import models.Peer;
 
@@ -54,7 +55,23 @@ public class Main {
 
         System.out.println("Is Empty: " + neighbours.isEmpty());
 
+        NetworkGraph network = new NetworkGraph(100);
 
+        network.addPeer(new Peer(1,"computer-A",98,true));
+        network.addPeer(new Peer(2,"computer-B",95,true));
+        network.addPeer(new Peer(3,"computer-C",99,true));
+        network.addPeer(new Peer(4,"computer-D",97,true));
+        network.addPeer(new Peer(5,"computer-E",96,true));
+
+
+        network.addConnection(1,2,new Connection(100,10,98,2));
+        network.addConnection(1,3,new Connection(200,15,95,3));
+        network.addConnection(2,4,new Connection(150,20,99,1));
+        network.addConnection(3,4,new Connection(100,5,97,2));
+        network.addConnection(4,5,new Connection(250,10,99,1));
+
+        network.displayPeers();
+        network.displayNetwork();
 
     }
 
