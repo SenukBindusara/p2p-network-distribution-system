@@ -1,5 +1,6 @@
 package algorithms;
 
+import com.sun.source.tree.WhileLoopTree;
 import datastructures.HeapNode;
 import datastructures.LinkedList;
 import datastructures.MinHeap;
@@ -175,5 +176,37 @@ public class Dijkstra {
         System.out.println("Total Cost: " + distances[destinationIndex]);
     }
 
+    public void shortestPath(int sourceIndex){
 
+        int numberOfPeers = network.getPeerCount();
+        //Initialize arrays
+        initialize(sourceIndex);
+
+        //Create Min heap
+        MinHeap minHeap = new MinHeap(numberOfPeers);
+
+        //Insert starting peer
+        minHeap.insert(sourceIndex,0);
+        //Process peers
+        while (!minHeap.isEmpty()){
+            HeapNode current = minHeap.extractMin();
+            int currentIndex = current.getPeerId();
+
+            //skip already visited peers.
+            if (visited[currentIndex]){
+                continue;
+            }
+
+            visited[currentIndex] = true;
+
+            LinkedList neighbours = network.getNeighbour(currentIndex);
+            Node currents = neighbours.getHead();
+            while (currents != null){
+                //Get neighbouring peer ID
+                int neigbouringId = currents.getPeerId();
+                int neighbouringIndex = network.findPeerIndex(neigbouringId);
+                currents = currents.getNext();
+            }
+        }
+    }
 }

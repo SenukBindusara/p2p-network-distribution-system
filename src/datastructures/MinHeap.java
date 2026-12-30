@@ -68,7 +68,7 @@ public class MinHeap {
 
         //Restore Min Heap property
         if(size > 0){
-            heapifyUp(0);
+            heapifyDown(0);
         }
 
         return minNode;
@@ -88,7 +88,7 @@ public class MinHeap {
             }
 
             //Check the right child
-            if (rightChild < size && heap[rightChild].getPriority() < heap[leftChild].getPriority()){
+            if (rightChild < size && heap[rightChild].getPriority() < heap[smallest].getPriority()){
                 smallest = rightChild;
             }
 

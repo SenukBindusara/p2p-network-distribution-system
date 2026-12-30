@@ -64,7 +64,7 @@ public class NetworkGraph {
         int sourceIndex = findPeerIndex(sourceId);
         int destinationIndex = findPeerIndex(destinationId);
 
-        if (sourceIndex == -1 || destinationId == -1){
+        if (sourceIndex == -1 || destinationIndex == -1){
             System.out.println("One or both peers do not exist. ");
             return false;
         }
