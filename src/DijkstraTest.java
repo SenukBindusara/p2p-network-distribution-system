@@ -1,3 +1,4 @@
+import algorithms.ArticulationPoint;
 import graph.NetworkGraph;
 import models.Peer;
 import models.Connection;
@@ -54,5 +55,10 @@ public class DijkstraTest {
         dijkstra.displayShortestPath(310);
         dijkstra.displayShortestPath(450);
         dijkstra.displayShortestPath(500);
+
+
+        ArticulationPoint ap = new ArticulationPoint(network);
+        ap.findArticulationPoint();
+        ap.displayArticulationPoint();
     }
 }
